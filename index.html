@@ -1,0 +1,409 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Legal Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .message-container {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .typing-animation::after {
+            content: '...';
+            animation: typing 1s steps(4) infinite;
+        }
+        @keyframes typing {
+            0%, 100% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+        }
+        .scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+        .scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-3 rounded-full mr-3">
+                    <span class="material-icons-round text-white text-3xl">gavel</span>
+                </div>
+                <h1 class="text-4xl font-bold text-gray-800">Indian Legal Assistant</h1>
+            </div>
+            <p class="text-gray-600 text-lg">Your AI-powered guide to Indian laws and legal procedures</p>
+        </div>
+
+        <!-- Main Chat Container -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <!-- Chat Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center mr-3">
+                        <span class="material-icons-round text-white">chat</span>
+                    </div>
+                    <div>
+                        <h2 class="text-white font-semibold">Legal Assistant</h2>
+                        <p class="text-blue-100 text-sm">Online • AI-Powered</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="message-container p-6 scrollbar">
+                <div id="messages" class="space-y-4">
+                    <!-- Initial Message -->
+                    <div class="flex justify-start">
+                        <div class="bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg rounded-bl-none px-4 py-3 max-w-xs lg:max-w-md shadow-sm">
+                            <p class="text-gray-800 text-sm leading-relaxed">
+                                <span class="font-semibold text-blue-600">Namaste!</span> I'm your Indian Legal Assistant. I can help you understand various aspects of Indian law including civil, criminal, family, property, and constitutional matters. How can I assist you today?
+                            </p>
+                            <p class="text-xs text-gray-500 mt-1">10:30 AM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="flex justify-start hidden">
+                    <div class="bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg rounded-bl-none px-4 py-3 max-w-xs lg:max-w-md shadow-sm">
+                        <p class="text-gray-800 text-sm typing-animation"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="border-t border-gray-200 px-6 py-4">
+                <div class="flex space-x-3">
+                    <div class="flex-1 relative">
+                        <input 
+                            type="text" 
+                            id="messageInput"
+                            placeholder="Ask about Indian laws, legal procedures, or rights..." 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-700 placeholder-gray-500 transition-all duration-200"
+                            onkeypress="handleKeyPress(event)"
+                        >
+                        <div class="absolute right-3 top-3 text-gray-400">
+                            <span class="material-icons-round text-lg">lightbulb</span>
+                        </div>
+                    </div>
+                    <button 
+                        id="sendButton" 
+                        onclick="sendMessage()"
+                        class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-3 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                    >
+                        <span class="material-icons-round">send</span>
+                    </button>
+                </div>
+                
+                <!-- Quick Questions -->
+                <div class="mt-4">
+                    <p class="text-xs text-gray-500 mb-2">Quick questions:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="askQuestion('What are my rights during police interrogation?')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors duration-200">Rights during interrogation</button>
+                        <button onclick="askQuestion('How to file a consumer complaint?')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors duration-200">File consumer complaint</button>
+                        <button onclick="askQuestion('Divorce procedures in India')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors duration-200">Divorce procedures</button>
+                        <button onclick="askQuestion('Property dispute resolution')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-full transition-colors duration-200">Property disputes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Legal Information Cards -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Criminal Law -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="bg-red-500 h-2"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons-round text-red-600 text-xl">gavel</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Criminal Law</h3>
+                    <p class="text-gray-600 text-sm mb-4">Information about IPC, CrPC, bail procedures, and criminal offenses.</p>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> IPC Sections</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Bail Procedures</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> FIR Filing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Family Law -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="bg-blue-500 h-2"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons-round text-blue-600 text-xl">family_restroom</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Family Law</h3>
+                    <p class="text-gray-600 text-sm mb-4">Marriage, divorce, child custody, and inheritance matters.</p>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Marriage Acts</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Divorce Process</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Child Custody</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Property Law -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div class="bg-green-500 h-2"></div>
+                <div class="p-6">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons-round text-green-600 text-xl">home</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Property Law</h3>
+                    <p class="text-gray-600 text-sm mb-4">Property rights, registration, and dispute resolution.</p>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Property Registration</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Land Disputes</li>
+                        <li class="flex items-center"><span class="material-icons-round text-green-500 text-xs mr-2">check_circle</span> Rent Control</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <span class="material-icons-round text-yellow-600">info</span>
+                </div>
+                <div class="ml-3">
+                    <h3 class="text-sm font-medium text-yellow-800">Important Disclaimer</h3>
+                    <div class="mt-2 text-sm text-yellow-700">
+                        <p>This AI assistant provides general information about Indian laws for educational purposes only. It does not constitute legal advice. For specific legal matters, please consult with a qualified legal professional. The information provided may not be up-to-date with the latest amendments or judicial interpretations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mock legal knowledge base
+        const legalKnowledge = {
+            criminal: [
+                "Indian Penal Code (IPC) contains 511 sections covering various crimes and punishments",
+                "Sections 302 (murder), 304 (culpable homicide), 376 (rape) are among the most serious offenses",
+                "Bail procedures are governed by the Code of Criminal Procedure (CrPC)",
+                "FIR (First Information Report) can be filed at any police station regardless of jurisdiction for cognizable offenses",
+                "Right to legal representation is guaranteed under Article 22 of the Constitution"
+            ],
+            family: [
+                "Hindu Marriage Act, 1955 governs marriage, divorce, and related matters for Hindus",
+                "Muslim Personal Law governs marriage and divorce for Muslims in India",
+                "Section 125 of CrPC provides for maintenance to wives, children, and parents",
+                "Child custody decisions are based on the 'best interests of the child' principle",
+                "The Special Marriage Act, 1954 provides for civil marriage outside religious personal laws"
+            ],
+            property: [
+                "The Transfer of Property Act, 1882 governs sale, lease, and mortgage of property",
+                "Registration of property documents is mandatory under the Registration Act, 1908",
+                "The Real Estate (Regulation and Development) Act, 2016 (RERA) protects home buyers",
+                "Adverse possession can lead to ownership after 12 years of continuous possession",
+                "Partition suits can be filed for division of ancestral property"
+            ],
+            constitutional: [
+                "Fundamental Rights are guaranteed under Part III of the Constitution",
+                "Article 21 guarantees right to life and personal liberty",
+                "Public Interest Litigation (PIL) allows citizens to approach higher courts for public causes",
+                "The Right to Information Act, 2005 provides access to government information",
+                "Directive Principles of State Policy guide government policy making"
+            ],
+            consumer: [
+                "The Consumer Protection Act, 2019 provides for consumer rights and redressal",
+                "Three-tier consumer dispute redressal system: District, State, and National Commissions",
+                "Consumers have rights to safety, information, choice, and redressal",
+                "Complaints can be filed online through the e-daakhil portal",
+                "Compensation can be awarded for defective products or deficient services"
+            ]
+        };
+
+        // Function to get response based on query
+        function getResponse(query) {
+            const lowerQuery = query.toLowerCase();
+            
+            if (lowerQuery.includes('right') && lowerQuery.includes('interrogation')) {
+                return "During police interrogation in India, you have several important rights:\n\n" +
+                       "• Right to remain silent (Article 20(3) - protection against self-incrimination)\n" +
+                       "• Right to legal representation (you can consult a lawyer)\n" +
+                       "• Right to be informed of the grounds of arrest\n" +
+                       "• Right to be produced before a magistrate within 24 hours\n" +
+                       "• Right to free legal aid if you cannot afford a lawyer\n" +
+                       "• Protection from torture or third-degree methods\n" +
+                       "• Right to inform a family member or friend about your arrest\n\n" +
+                       "Note: The Supreme Court has laid down specific guidelines in the D.K. Basu case (1997) to prevent custodial violence.";
+            }
+            
+            if (lowerQuery.includes('file') && lowerQuery.includes('consumer') && lowerQuery.includes('complaint')) {
+                return "To file a consumer complaint in India:\n\n" +
+                       "1. Identify the appropriate forum based on claim amount:\n" +
+                       "   - Up to ₹1 crore: District Consumer Disputes Redressal Commission\n" +
+                       "   - ₹1-10 crores: State Consumer Disputes Redressal Commission\n" +
+                       "   - Above ₹10 crores: National Consumer Disputes Redressal Commission\n\n" +
+                       "2. Prepare your complaint with:\n" +
+                       "   - Details of complainant and opposite party\n" +
+                       "   - Facts of the complaint\n" +
+                       "   - Relief sought\n" +
+                       "   - Supporting documents\n\n" +
+                       "3. File online via e-daakhil.nic.in or submit physically\n" +
+                       "4. Pay requisite court fee\n" +
+                       "5. The opposite party will be served notice\n" +
+                       "6. Attend hearings and present evidence\n\n" +
+                       "Time limit: Generally 2 years from the cause of action.";
+            }
+            
+            if (lowerQuery.includes('divorce') || lowerQuery.includes('marriage')) {
+                return "Divorce procedures in India vary based on personal laws:\n\n" +
+                       "• **Mutual Consent Divorce** (Hindu Marriage Act, Special Marriage Act):\n" +
+                       "  - Both parties agree to dissolve marriage\n" +
+                       "  - Must be separated for at least 1 year\n" +
+                       "  - File joint petition in family court\n" +
+                       "  - After 6-18 months, second motion can be filed\n\n" +
+                       "• **Contested Divorce**:\n" +
+                       "  - One party files petition citing grounds like cruelty, adultery, desertion\n" +
+                       "  - Process can take 2-5 years depending on complexity\n" +
+                       "  - Mediation is mandatory in many jurisdictions\n\n" +
+                       "• **Muslim Law**:\n" +
+                       "  - Talaq (by husband), Khula (by wife), or Judicial divorce\n" +
+                       "  - Triple talaq has been criminalized by the Muslim Women (Protection of Rights on Marriage) Act, 2019";
+            }
+            
+            if (lowerQuery.includes('property') && lowerQuery.includes('dispute')) {
+                return "Property dispute resolution in India:\n\n" +
+                       "1. **Negotiation/Mediation**: Try to resolve amicably\n" +
+                       "2. **Legal Notice**: Send notice through lawyer\n" +
+                       "3. **Alternative Dispute Resolution**:\n" +
+                       "   - Arbitration\n" +
+                       "   - Lok Adalat (People's Court)\n\n" +
+                       "4. **Litigation**:\n" +
+                       "   - File suit in civil court with proper jurisdiction\n" +
+                       "   - Present documents like title deeds, mutation records\n" +
+                       "   - Process can take 5-10 years\n\n" +
+                       "Important documents: Sale deed, property card, tax receipts, encumbrance certificate.\n" +
+                       "Time limit: Generally 12 years for recovery of possession, 3 years for declaration of title.";
+            }
+            
+            // Default responses based on keywords
+            if (lowerQuery.includes('criminal') || lowerQuery.includes('ipc') || lowerQuery.includes('police')) {
+                return getRandomResponse(legalKnowledge.criminal);
+            }
+            
+            if (lowerQuery.includes('family') || lowerQuery.includes('marriage') || lowerQuery.includes('divorce') || lowerQuery.includes('custody')) {
+                return getRandomResponse(legalKnowledge.family);
+            }
+            
+            if (lowerQuery.includes('property') || lowerQuery.includes('land') || lowerQuery.includes('house') || lowerQuery.includes('real estate')) {
+                return getRandomResponse(legalKnowledge.property);
+            }
+            
+            if (lowerQuery.includes('constitution') || lowerQuery.includes('fundamental rights') || lowerQuery.includes('article 21')) {
+                return getRandomResponse(legalKnowledge.constitutional);
+            }
+            
+            if (lowerQuery.includes('consumer') || lowerQuery.includes('defective') || lowerQuery.includes('complaint')) {
+                return getRandomResponse(legalKnowledge.consumer);
+            }
+            
+            // Default response
+            return "I can help you with information about Indian laws. I specialize in areas like criminal law, family law, property law, constitutional rights, and consumer protection. Could you please specify your legal query? For example:\n\n" +
+                   "• What are my rights during police interrogation?\n" +
+                   "• How to file a consumer complaint?\n" +
+                   "• What are the divorce procedures in India?\n" +
+                   "• How to resolve a property dispute?";
+        }
+
+        function getRandomResponse(category) {
+            const responses = legalKnowledge[category] || Object.values(legalKnowledge).flat();
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+            
+            const bubbleClass = sender === 'user' 
+                ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg rounded-br-none px-4 py-3 max-w-xs lg:max-w-md shadow-sm'
+                : 'bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg rounded-bl-none px-4 py-3 max-w-xs lg:max-w-md shadow-sm';
+                
+            messageDiv.innerHTML = `
+                <div class="${bubbleClass}">
+                    <p class="text-sm leading-relaxed">${text}</p>
+                    <p class="text-xs ${sender === 'user' ? 'text-blue-100' : 'text-gray-500'} mt-1">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</p>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').classList.remove('hidden');
+            document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').classList.add('hidden');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Simulate AI response after delay
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = getResponse(message);
+                addMessage(response, 'bot');
+            }, 1500);
+        }
+
+        function askQuestion(question) {
+            document.getElementById('messageInput').value = question;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Initialize with a welcome message
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initialization code here
+        });
+    </script>
+</body>
+</html>
+```
